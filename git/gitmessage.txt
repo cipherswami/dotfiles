@@ -1,0 +1,31 @@
+<type>: <subject>
+
+<Body (Optional)>
+
+Version: <vX.Y.Z>
+Signed-off-by: Aravind Potluri <aravindswami135@gmail.com>
+
+# ######################################################################
+# RULES:
+# ------------------------------------------------
+# tone      -> imperative present tense
+# subject   -> what changed, under 50 chars
+# body      -> why it changed, wrapped at 72 chars
+# version   -> bump major (X) for feat! (breaking)
+#              bump minor (Y) for feat
+#
+# TYPES:
+# ------------------------------------------------
+# feat      - add a new feature
+# fix       - fix a bug
+# refactor  - non-behavioral code restructure
+# perf      - improve performance
+# docs      - update documentation
+# test      - add or modify tests
+# build     - change build system or dependencies
+# ci        - change CI/CD configuration
+# chore     - maintenance/misc tasks
+# style     - formatting/linting changes
+# revert    - revert a previous commit
+# ######################################################################
+

@@ -1,6 +1,6 @@
 # Shell Configurations
 
-Bash, Zsh, and PowerShell configurations.
+Personal shell configurations for various command-line shells.
 
 ## Bash
 

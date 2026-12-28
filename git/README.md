@@ -1,6 +1,6 @@
 # Git
 
-Git configuration and commit message template.
+Personal Git configuration and related files.
 
 ## Installation
 

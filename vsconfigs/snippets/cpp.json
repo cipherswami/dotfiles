@@ -29,7 +29,7 @@
       "  std::cout << \"Hello World!\" << std::endl;",
       "  return 0;",
       "}",
-      "",
+      ""
     ],
     "description": "Hello World boilerplate"
   },
@@ -90,11 +90,11 @@
     "body": [
       "template <typename T>",
       "T gcd(T a, T b) { return (b ? gcd(b, a % b) : a); }",
-      "",
+      ""
     ],
     "description": "GCD snip"
   },
-    "sieve": {
+  "sieve": {
     "prefix": "!sieve",
     "body": [
       "// Sieve of Eratosthenes",
@@ -113,7 +113,7 @@
       "    }",
       "  }",
       "};",
-      "",
+      ""
     ],
     "description": "Sieve primes up to 1e6"
   },
@@ -158,7 +158,7 @@
       "  }",
       "  cout << endl;",
       "}",
-      "",
+      ""
     ],
     "description": "PrintContainer snip"
   },
@@ -214,5 +214,5 @@
       ""
     ],
     "description": "Left + Right trim string"
-  },
+  }
 }

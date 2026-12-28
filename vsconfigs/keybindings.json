@@ -20,17 +20,6 @@
     "key": "ctrl+shift+a",
     "command": "editor.action.selectAll"
   },
-  // Disabled
-  {
-    "key": "ctrl+shift+v",
-    "command": "-markdown.showPreview",
-    "when": "!notebookEditorFocused && editorLangId =~ /^(markdown|prompt|instructions|chatagent)$/"
-  },
-  {
-    "key": "ctrl+shift+v",
-    "command": "-markdown.extension.closePreview",
-    "when": "activeWebviewPanelId == 'markdown.preview'"
-  },
 
   // ============================================================
   // Editor Groups (Window)
@@ -62,6 +51,10 @@
   {
     "key": "ctrl+left",
     "command": "workbench.action.decreaseViewWidth"
+  },
+  {
+    "key": "ctrl+w w",
+    "command": "workbench.action.focusNextGroup"
   },
   {
     "key": "ctrl+w h",
@@ -105,34 +98,19 @@
     "key": "ctrl+w shift+k",
     "command": "workbench.action.moveActiveEditorGroupUp"
   },
-  {
-    "key": "ctrl+v",
-    "command": "explorer.openToSide",
-    "when": "explorerViewletFocus && foldersViewVisible && !inputFocus"
-  },
-  {
-    "key": "ctrl+s",
-    "command": "workbench.action.newGroupBelow",
-    "when": "explorerViewletFocus && foldersViewVisible && !inputFocus"
-  },
 
   // ============================================================
   // Explorer
   // ============================================================
   {
-    "key": "ctrl+w e",
-    "command": "workbench.view.explorer",
-    "when": "!explorerViewletFocus"
-  },
-  {
-    "key": "ctrl+w e",
+    "key": "space e",
     "command": "workbench.action.toggleSidebarVisibility",
     "when": "!inputFocus && explorerViewletFocus"
   },
   {
     "key": "space e",
     "command": "workbench.action.toggleSidebarVisibility",
-    "when": "!inputFocus && explorerViewletFocus"
+    "when": "!inputFocus && explorerViewletVisible"
   },
   {
     "key": "a",
@@ -163,6 +141,16 @@
     "key": "p",
     "command": "filesExplorer.paste",
     "when": "filesExplorerFocus && !inputFocus"
+  },
+  {
+    "key": "ctrl+v",
+    "command": "explorer.openToSide",
+    "when": "explorerViewletFocus && foldersViewVisible && !inputFocus"
+  },
+  {
+    "key": "ctrl+s",
+    "command": "workbench.action.newGroupBelow",
+    "when": "explorerViewletFocus && foldersViewVisible && !inputFocus"
   },
 
   // ============================================================
@@ -198,14 +186,14 @@
   // Extension: Jupter Pack
   // ============================================================
   {
-    "key": "ctrl+alt+r",
+    "key": "alt+r",
     "command": "jupyter.restartkernel",
-    "when": "userHasOpenedNotebook && !notebookCellEditorFocused"
+    "when": "userHasOpenedNotebook && notebookEditorFocused"
   },
   {
-    "key": "ctrl+alt+c",
+    "key": "alt+c",
     "command": "notebook.clearAllCellsOutputs",
-    "when": "userHasOpenedNotebook && notebookCellHasOutputs"
+    "when": "notebookCellHasOutputs && userHasOpenedNotebook"
   },
 
   // ============================================================
@@ -223,13 +211,8 @@
   },
   {
     "key": "ctrl+alt+l",
-    "command": "markdown.showPreview",
-    "when": "!notebookEditorFocused && editorLangId =~ /^(markdown|prompt|instructions|chatmode)$/"
-  },
-  {
-    "key": "ctrl+alt+l",
-    "command": "markdown.extension.closePreview",
-    "when": "activeWebviewPanelId == 'markdown.preview'"
+    "command": "markdown.togglePreview",
+    "when": "!terminalFocus && activeCustomEditorId == 'vscode.markdown.preview.editor' || editorFocus && !notebookEditorFocused && !terminalFocus && resourceLangId =~ /^(markdown|prompt|instructions|chatagent|skill)$/"
   },
   // Disabled
   {
@@ -241,6 +224,16 @@
     "key": "ctrl+i",
     "command": "-markdown.extension.editing.toggleItalic",
     "when": "editorTextFocus && !editorReadonly && editorLangId =~ /^markdown$|^rmd$|^quarto$/"
+  },
+  {
+    "key": "ctrl+shift+v",
+    "command": "-markdown.togglePreview",
+    "when": "!terminalFocus && activeCustomEditorId == 'vscode.markdown.preview.editor' || editorFocus && !notebookEditorFocused && !terminalFocus && resourceLangId =~ /^(markdown|prompt|instructions|chatagent|skill)$/"
+  },
+  {
+    "key": "ctrl+shift+v",
+    "command": "-markdown.extension.closePreview",
+    "when": "activeWebviewPanelId == 'markdown.preview'"
   },
 
   // ============================================================
@@ -258,7 +251,12 @@
   {
     "key": "alt+r",
     "command": "workbench.action.tasks.runTask",
-    "when": "editorTextFocus"
+    "when": "editorTextFocus && !notebookEditorFocused"
+  },
+  {
+    "key": "ctrl+shift+v",
+    "command": "workbench.action.terminal.paste",
+    "when": "terminalFocus && terminalHasBeenCreated || terminalFocus && terminalProcessSupported"
   },
   // Disabled
   {
@@ -266,13 +264,26 @@
     "command": "-toggleFindRegex",
     "when": "editorFocus"
   },
+  {
+    "key": "ctrl+v",
+    "command": "-workbench.action.terminal.paste",
+    "when": "terminalFocus && terminalHasBeenCreated || terminalFocus && terminalProcessSupported"
+  },
 
   // ============================================================
   // End
   // ============================================================
   {
     // Debug: Key binding
-    "key": "ctrl+shift+alt+end",
-    "command": "workbench.action.splitEditorToRightGroup"
+    "key": "ctrl+alt+end",
+    "command": "workbench.view.explorer"
+  },
+  {
+    "key": "ctrl+alt+r",
+    "command": "cpos.runSamples"
+  },
+  {
+    "key": "ctrl+alt+s",
+    "command": "cpos.submitActiveFile"
   }
 ]

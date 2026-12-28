@@ -7,9 +7,8 @@
     "prefix": "!main",
     "body": [
       "/**************************************************************",
-      " * @file        main.c",
-      " * @brief       ${1:Hello world code.}",
-      " * @author      Aravind Potluri <aravindswami135@gmail.com>",
+      " * @file        ${1:main.c}",
+      " * @brief       ${0:Hello world code.}",
       " ***************************************************************/",
       "",
       "/**",
@@ -20,16 +19,17 @@
       "/**",
       " * @brief Program entry point.",
       " *",
-      " * @param argc Number of command line args",
-      " * @param argv Array of command line args",
+      " * @param argc Count of the arguments",
+      " * @param argv List of string arguments",
       " *",
-      " * @return 0 on success, NonZero on failure",
+      " * @return Exit status code (0 for success, non-zero for failure).",
       " */",
       "int main(int argc, char *argv[])",
       "{",
-      "  ${0:printf(\"Hello World!\\n\");}",
+      "  printf(\"Hello World!\\n\");",
       "  return 0;",
-      "}"
+      "}",
+      ""
     ],
     "description": "Hello World boilerplate"
   },
@@ -44,7 +44,7 @@
       "    }                              \\",
       "    printf(\"\\n\");                  \\",
       "  }",
-      "",
+      ""
     ],
     "description": "print any array type."
   }

@@ -7,7 +7,6 @@
   // Core Editor
   // =========================================================
   "editor.tabSize": 2,
-  "editor.wordWrap": "on",
   "editor.lineNumbers": "on",
   "editor.formatOnSave": true,
   "editor.linkedEditing": true,
@@ -37,6 +36,7 @@
   // =========================================================
   "explorer.confirmDragAndDrop": false,
   "explorer.confirmPasteNative": false,
+  "explorer.confirmDelete": false,
 
   // =========================================================
   // Integrated Terminal
@@ -70,119 +70,219 @@
     // General
     {
       "before": ["Esc", "Esc"],
-      "commands": [":noh", "extension.vim_escape"]
+      "commands": [":noh", "extension.vim_escape"],
+      "silent": true
     },
     {
       "before": ["leader", "e"],
-      "commands": [":Ex"]
-    },
-    {
-      "before": ["leader", "w", "v"],
-      "commands": ["workbench.action.splitEditorRight"]
-    },
-    {
-      "before": ["leader", "w", "s"],
-      "commands": ["workbench.action.splitEditorToBelowGroup"]
-    },
-    {
-      "before": ["leader", "w", "q"],
-      "commands": ["workbench.action.closeEditorsInGroup"]
+      "commands": ["workbench.view.explorer"],
+      // "commands": ["vim.toggleExplorer"],
+      "silent": true
     },
     {
       "before": ["leader", "q", "q"],
-      "commands": ["workbench.action.closeWindow"]
+      "commands": ["workbench.action.closeWindow"],
+      "silent": true
+    },
+    {
+      "before": ["<C-d>"],
+      "after": ["5", "<C-e>", "5", "j"],
+      "silent": true
+    },
+    {
+      "before": ["<C-u>"],
+      "after": ["5", "<C-y>", "5", "k"],
+      "silent": true
     },
     // Search
     {
       "before": ["leader", "/"],
-      "commands": ["search.action.openNewEditorToSide"]
+      "commands": ["search.action.openNewEditorToSide"],
+      "silent": true
     },
     {
       "before": ["leader", "s", "\""],
-      "commands": [":reg"]
+      "commands": [":reg"],
+      "silent": true
     },
     {
       "before": ["leader", "s", "m"],
-      "commands": [":marks"]
+      "commands": [":marks"],
+      "silent": true
     },
     {
       "before": ["leader", "s", "j"],
-      "commands": [":jumps"]
+      "commands": [":jumps"],
+      "silent": true
     },
     // Code
     {
       "before": ["leader", "c", "f"],
-      "commands": ["editor.action.formatDocument"]
+      "commands": ["editor.action.formatDocument"],
+      "silent": true
     },
     {
       "before": ["<leader>", "c", "a"],
-      "commands": ["editor.action.quickFix"]
+      "commands": ["editor.action.quickFix"],
+      "silent": true
     },
     {
       "before": ["K"],
-      "commands": ["editor.action.showDefinitionPreviewHover"]
+      "commands": ["editor.action.showDefinitionPreviewHover"],
+      "silent": true
+    },
+    {
+      "before": ["g", "d"],
+      "commands": ["editor.action.goToDeclaration"],
+      "silent": true
+    },
+    // Window
+    {
+      "before": ["leader", "w", "v"],
+      "commands": ["workbench.action.splitEditorRight"],
+      "silent": true
+    },
+    {
+      "before": ["leader", "w", "s"],
+      "commands": ["workbench.action.splitEditorToBelowGroup"],
+      "silent": true
+    },
+    {
+      "before": ["leader", "w", "q"],
+      "commands": ["workbench.action.closeEditorsInGroup"],
+      "silent": true
+    },
+    {
+      "before": ["leader", "w", "o"],
+      "commands": ["workbench.action.closeEditorsInOtherGroups"],
+      "silent": true
     },
     // Buffer
     {
       "before": ["leader", "space"],
-      "commands": ["workbench.action.quickOpen"]
+      "commands": ["workbench.action.quickOpen"],
+      "silent": true
     },
     {
       "before": ["leader", ","],
-      "commands": [":ls"]
+      "commands": [":ls"],
+      "silent": true
     },
     {
       "before": ["<S-h>"],
-      "commands": [":bprevious"]
+      "commands": [":bprevious"],
+      "silent": true
     },
     {
       "before": ["<S-l>"],
-      "commands": [":bnex"]
+      "commands": [":bnex"],
+      "silent": true
     },
     {
       "before": ["[", "B"],
-      "commands": ["workbench.action.moveEditorLeftInGroup"]
+      "commands": ["workbench.action.moveEditorLeftInGroup"],
+      "silent": true
     },
     {
       "before": ["]", "B"],
-      "commands": ["workbench.action.moveEditorRightInGroup"]
+      "commands": ["workbench.action.moveEditorRightInGroup"],
+      "silent": true
     },
     {
       "before": ["leader", "b", "d"],
-      "commands": ["workbench.action.closeActiveEditor"]
+      "commands": ["workbench.action.closeActiveEditor"],
+      "silent": true
     },
     {
       "before": ["leader", "b", "o"],
-      "commands": ["workbench.action.closeOtherEditors"]
+      "commands": ["workbench.action.closeOtherEditors"],
+      "silent": true
+    },
+    // Git
+    {
+      "before": ["[", "h"],
+      "commands": ["workbench.action.editor.previousChange"],
+      "silent": true
+    },
+    {
+      "before": ["]", "h"],
+      "commands": ["workbench.action.editor.nextChange"],
+      "silent": true
+    },
+    {
+      "before": ["leader", "g", "d"],
+      "commands": ["git.openChange"],
+      "silent": true
+    },
+    {
+      "before": ["leader", "g", "h", "p"],
+      "commands": ["editor.action.dirtydiff.next"],
+      "silent": true
+    },
+    {
+      "before": ["leader", "g", "h", "r"],
+      "commands": ["git.revertSelectedRanges"],
+      "silent": true
+    },
+    {
+      "before": ["leader", "g", "h", "s"],
+      "commands": ["git.stageSelectedRanges"],
+      "silent": true
     },
     // Debgging
     {
       "before": ["leader", "d", "b"],
-      "commands": ["editor.debug.action.toggleBreakpoint"]
+      "commands": ["editor.debug.action.toggleBreakpoint"],
+      "silent": true
     },
     {
       "before": ["leader", "d", "s"],
-      "commands": ["workbench.action.debug.start"]
+      "commands": ["workbench.action.debug.start"],
+      "silent": true
     },
     {
       "before": ["leader", "d", "r"],
-      "commands": ["workbench.action.debug.restart"]
+      "commands": ["workbench.action.debug.restart"],
+      "silent": true
     },
     {
       "before": ["leader", "d", "t"],
-      "commands": ["workbench.action.debug.disconnect"]
+      "commands": ["workbench.action.debug.disconnect"],
+      "silent": true
+    },
+    // Testing
+    {
+      "before": ["leader", "c", "d"],
+      "commands": ["extension.vim"]
     }
   ],
   "vim.visualModeKeyBindings": [
+    // Indentation
     {
       "before": ["<"],
-      "commands": ["editor.action.outdentLines"]
+      "commands": ["editor.action.outdentLines"],
+      "silent": true
     },
     {
       "before": [">"],
-      "commands": ["editor.action.indentLines"]
+      "commands": ["editor.action.indentLines"],
+      "silent": true
+    },
+    // Git
+    {
+      "before": ["leader", "g", "h", "r"],
+      "commands": ["git.revertSelectedRanges", "extension.vim_escape"],
+      "silent": true
+    },
+    {
+      "before": ["leader", "g", "h", "s"],
+      "commands": ["git.stageSelectedRanges", "extension.vim_escape"],
+      "silent": true
     }
   ],
+  "files.associations": {
+    "vimrc": "Vimscript"
+  },
 
   // =========================================================
   // Python & Jupyter
@@ -238,6 +338,7 @@
   // Extenison: Live Server
   // =========================================================
   "liveServer.settings.donotVerifyTags": true,
+  "python.defaultInterpreterPath": "C:\\Python\\python.exe",
   "liveServer.settings.donotShowInfoMsg": true,
 
   // =========================================================
@@ -245,10 +346,17 @@
   // =========================================================
   "settingsSync.keybindingsPerPlatform": false,
   "settingsSync.ignoredSettings": ["-python.createEnvironment.trigger"],
+  "window.restoreWindows": "none",
   "markdown.extension.italic.indicator": "_",
+  "js/ts.updateImportsOnFileMove.enabled": "always",
+  "remote.autoForwardPortsSource": "hybrid",
+  "breadcrumbs.enabled": false,
+  "chat.agent.enabled": false,
+  "chat.disableAIFeatures": true,
+  "extensions.ignoreRecommendations": true,
+  "security.allowedUNCHosts": ["wsl.localhost"]
 
   // =========================================================
   // End
   // =========================================================
-  "security.allowedUNCHosts": ["wsl.localhost"]
 }

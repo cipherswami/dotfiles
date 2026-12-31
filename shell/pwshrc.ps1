@@ -44,6 +44,8 @@ function prompt {
 Set-Alias grep Select-String
 Set-Alias touch New-Item
 Set-Alias which where.exe
+Set-Alias xcopy Set-Clipboard
+Set-Alias xpaste Get-Clipboard
 
 # ===== Alias: ll =====
 function ll { Get-ChildItem -Force -Attributes !System @args }

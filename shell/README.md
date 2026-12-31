@@ -19,7 +19,10 @@ source ~/.zshrc
 ## PowerShell
 
 ```powershell
-New-Item -ItemType Directory -Force -Path (Split-Path $PROFILE) | Out-Null
-curl.exe -fsSL https://raw.githubusercontent.com/cipherswami/dotfiles/main/shell/pwshrc.ps1 -o $PROFILE
-. $PROFILE
+# Run in Administrator shell
+$ProfilePath = $PROFILE.AllUsersAllHosts
+New-Item -ItemType Directory -Force -Path (Split-Path $ProfilePath) | Out-Null
+curl.exe -fsSL https://raw.githubusercontent.com/cipherswami/dotfiles/main/shell/pwshrc.ps1 -o $ProfilePath
+Set-ExecutionPolicy RemoteSigned -Scope LocalMachine
+. $ProfilePath
 ```
